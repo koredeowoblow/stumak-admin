@@ -22,7 +22,7 @@
     $("#sa-success").click(function () {
       Swal.fire(
         "Good job!",
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem erat eleifend ex semper, lobortis purus sed.",
+        "Your Product is now added!",
         "success"
       );
     });
@@ -32,7 +32,7 @@
       Swal.fire(
         {
           title: "Are you sure?",
-          text: "You will not be able to recover this imaginary file!",
+          text: " This product post will be cleared !",
           type: "warning",
           showCancelButton: true,
           confirmButtonColor: "#DD6B55",

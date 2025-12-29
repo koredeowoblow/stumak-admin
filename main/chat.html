@@ -1,0 +1,1311 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-color-theme="Blue_Theme" data-layout="vertical">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Favicon icon-->
+  <link rel="shortcut icon" type="image/png" href="../assets/images/STUMAK logo.png" />
+
+  <!-- Core Css -->
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <!-- Add this script in your HTML file to load Socket.IO client -->
+<script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+
+
+  <title>STUMAK chat</title>
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div class="preloader">
+    <img src="../assets/images/STUMAK logo.png" alt="loader" class="lds-ripple img-fluid" />
+  </div>
+  <div id="main-wrapper">
+    <!-- Sidebar Start -->
+    <aside class="left-sidebar with-vertical">
+      <div><!-- ---------------------------------- -->
+        <!-- Start Vertical Layout Sidebar -->
+        <!-- ---------------------------------- -->
+        <div class="brand-logo d-flex align-items-center justify-content-between">
+          <a href="#" class="text-nowrap logo-img d-flex align-items-center gap-6">
+            <b class="logo-icon">
+              <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
+              <!-- Dark Logo icon -->
+              <img src="../assets/images/STUMAK logo.png" alt="homepage" class="dark-logo" />
+              <!-- Light Logo icon -->
+              <img src="../assets/images/STUMAK logo.png" alt="homepage" class="light-logo" />
+            </b>
+            <!--End Logo icon -->
+           
+          </a>
+        </div>
+
+        <nav class="sidebar-nav scroll-sidebar" data-simplebar>
+          <ul id="sidebarnav">
+
+            <!-- User Profile-->
+            <li class="pt-3">
+              <!-- User Profile-->
+              <div class="user-profile d-flex  dropdown mt-3">
+                <div class="user-pic">
+                  <img src="../assets/images/profile/user-1.jpg" alt="users" class="rounded-circle" width="40" />
+                </div>
+                <div class="user-content hide-menu ms-2">
+                  <a href="javascript:void(0)" class="" id="Userdd" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <h5 class="mb-0 user-name fw-medium d-flex ">
+                      Steve Jobs
+                      <iconify-icon icon="solar:alt-arrow-down-outline" class="ms-2"></iconify-icon>
+                    </h5>
+                    <span class="op-5 text-muted">stumak@gmail.com</span>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-right" aria-labelledby="Userdd">
+                    
+                  
+                    <a class="dropdown-item d-flex py-3 pb-2" href="javascript:void(0)">
+                      <iconify-icon icon="solar:login-2-outline" class="text-danger iconify-sm me-2 ms-1"></iconify-icon>
+                      Logout
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <!-- End User Profile-->
+            </li>
+            <li class="mt-3 pt-3">
+              <a href="../main/authentication-register.html" class="btn btn-block bg-primary text-white  d-flex align-items-center py-2 px-2 border-0">
+                <iconify-icon icon="solar:add-square-linear" class="fs-5"></iconify-icon>
+                <span class="hide-menu ms-2">Create New</span>
+              </a>
+            </li>
+            <!-- ---------------------------------- -->
+            <!-- Home -->
+            <!-- ---------------------------------- -->
+            <li class="nav-small-cap">
+              <iconify-icon icon="solar:menu-dots-bold" class="nav-small-cap-icon fs-4"></iconify-icon>
+              <span class="hide-menu">Dashboard</span>
+            </li>
+            <!-- ---------------------------------- -->
+            <!-- Dashboard -->
+            <!-- ---------------------------------- -->
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="overview.html" id="-url">
+                <span class="hide-menu">Overview</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="product list.html" id="-url">
+                <span class="hide-menu">Products</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="add product.html" id="get-url">
+                <span class="hide-menu">Add Products</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="edit products.html" id="get-url">
+               
+                <span class="hide-menu">Edit Products</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="chat.html" id="get-url">
+               
+                <span class="hide-menu">Chats</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="account settings.html" id="get-url">
+               
+                <span class="hide-menu">Account Settings</span>
+              </a>
+            </li>
+                  
+                
+
+              </ul>
+            </li>
+
+           
+                   
+                   
+              </ul>
+            </li>
+
+            
+
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            
+          
+            </li>
+           
+          </ul>
+        </nav>
+
+
+        <!-- ---------------------------------- -->
+        <!-- Start Vertical Layout Sidebar -->
+        <!-- ---------------------------------- -->
+      </div>
+    </aside>
+    <!--  Sidebar End -->
+    <div class="page-wrapper">
+      <!--  Header Start -->
+      <header class="topbar card rounded-0 border-0">
+        <div class="with-vertical"><!-- ---------------------------------- -->
+          <!-- Start Vertical Layout Header -->
+          <!-- ---------------------------------- -->
+          <nav class="navbar navbar-expand-lg px-lg-0 px-0 py-0">
+            <ul class="navbar-nav align-items-center">
+              <li class="nav-item nav-icon-hover-bg rounded-circle">
+                <a class="nav-link sidebartoggler" id="headerCollapse" href="javascript:void(0)">
+                  <iconify-icon icon="solar:list-bold-duotone" class="fs-7"></iconify-icon>
+                </a>
+              </li>
+            </ul>
+
+            <div class="d-block d-lg-none">
+              <div
+                class="brand-logo d-flex align-items-center justify-content-between"
+              >
+                <a href="#" class="text-nowrap logo-img">
+                  <b class="">
+                    <img
+                      src="../assets/images/STUMAK logo.png"
+                      alt="homepage"
+                      class=""
+                    />
+                  </b>
+                  <!--End Logo icon -->
+                
+                </a>
+             
+              </div>
+            
+          
+          
+          </div>
+        
+         <a
+        class="navbar-toggler nav-icon-hover-bg rounded-circle p-0 border-0 text-white"
+        href="javascript:void(0)"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+       
+      </a>
+               
+                  <!-- ------------------------------- -->
+                  <!-- end profile Dropdown -->
+                  <!-- ------------------------------- -->
+                
+             
+          </nav>
+                
+                         
+                         
+                  
+       
+                 
+            
+             
+        </div>
+      </header>
+              
+        
+             
+                
+
+      </aside>
+
+      <div class="body-wrapper">
+        <div class="container-fluid">
+          <div class="position-relative mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h4>Chat</h4>
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="text-primary text-decoration-none" href="../main/index.html">Home
+                      </a>
+                    </li>
+                    <li class="breadcrumb-item d-flex justify-content-center align-items-center ps-0">
+                      <iconify-icon icon="tabler:chevron-right"></iconify-icon>
+                    </li>
+                    <li class="breadcrumb-item" aria-current="page">Chat</li>
+                  </ol>
+                </nav>
+              </div>
+              <div>
+                <div class="d-flex justify-content-end align-items-center">
+                  <div class="me-2">
+                    <div class="breadbar"></div>
+                  </div>
+                  <div>
+                    <small>LAST MONTH</small>
+                    <h4 class="text-primary mb-0">₦540,000</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card overflow-hidden chat-application">
+            <div class="d-flex align-items-center justify-content-between gap-6 m-3 d-lg-none">
+              <button class="btn btn-primary d-flex" type="button" data-bs-toggle="offcanvas" data-bs-target="#chat-sidebar" aria-controls="chat-sidebar">
+                <i class="ti ti-menu-2 fs-5"></i>
+              </button>
+              <form class="position-relative w-100">
+                <input type="text" class="form-control search-chat py-2 ps-5" id="text-srh" placeholder="Search Contact" />
+                <i class="ti ti-search position-absolute top-50 start-0 translate-middle-y fs-6 text-dark ms-3"></i>
+              </form>
+            </div>
+            <div class="d-flex">
+              <div class="w-30 d-none d-lg-block border-end user-chat-box">
+                <div class="px-4 pt-9 pb-6">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="d-flex align-items-center">
+                      <div class="position-relative">
+                        <img src="../assets/images/profile/user-1.jpg" alt="user1" width="54" height="54" class="rounded-circle" />
+                        <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-success">
+                          <span class="visually-hidden">New alerts</span>
+                        </span>
+                      </div>
+                      <div class="ms-3">
+                        <h6 class="fw-semibold mb-2">Steve Jobs</h6>
+                        <p class="mb-0 fs-2">Designer</p>
+                      </div>
+                    </div>
+                    <div class="dropdown">
+                      <a class="text-dark fs-6 nav-icon-hover" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="ti ti-dots-vertical"></i>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2 border-bottom" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-settings fs-4"></i>
+                            </span>Setting
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-help fs-4"></i>
+                            </span>Help
+                            and feedback
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-layout-board-split fs-4"></i>
+                            </span>Enable split View mode
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2 border-bottom" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-table-shortcut fs-4"></i>
+                            </span>Keyboard
+                            shortcut
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-login fs-4"></i>
+                            </span>Sign
+                            Out
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <form class="position-relative mb-4">
+                    <input type="text" class="form-control search-chat py-2 ps-5" id="text-srh" placeholder="Search Contact" />
+                    <i class="ti ti-search position-absolute top-50 start-0 translate-middle-y fs-6 text-dark ms-3"></i>
+                  </form>
+                  <div class="dropdown">
+                    <a class="text-muted fw-semibold d-flex align-items-center" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Recent Chats<i class="ti ti-chevron-down ms-1 fs-5"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li>
+                        <a class="dropdown-item" href="javascript:void(0)">Sort by time</a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item border-bottom" href="javascript:void(0)">Sort by Unread</a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" href="javascript:void(0)">Hide favourites</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="app-chat">
+                  <ul class="chat-users mb-0 mh-n100" data-simplebar>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user bg-light-subtle" id="chat_user_1" data-user-id="1">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-3.jpg" alt="user1" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-success">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Michell Flintoff
+                            </h6>
+                            <span class="fs-3 text-truncate text-body-color d-block">You: Yesterdy was great...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">15 mins</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_2" data-user-id="2">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-2.jpg" alt="user-2" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-danger">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Bianca Anderson
+                            </h6>
+                            <span class="fs-3 text-truncate text-dark fw-semibold d-block">Nice looking dress
+                              you...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">30 mins</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_3" data-user-id="3">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-8.jpg" alt="user-8" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-warning">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Andrew Johnson
+                            </h6>
+                            <span class="fs-3 text-truncate text-body-color d-block">Sent a photo</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">2 hours</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_4" data-user-id="4">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-4.jpg" alt="user-4" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-success">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Daisy Wilson
+                            </h6>
+                            <span class="fs-3 text-truncate text-body-color d-block">Lorem ispusm text sud...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">5 days</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_5" data-user-id="5">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-6.jpg" alt="user1" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-success">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Mark, Stoinus & Rishvi..
+                            </h6>
+                            <span class="fs-3 text-truncate text-dark fw-semibold d-block">Lorem ispusm text ...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">5 days</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_2" data-user-id="2">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-2.jpg" alt="user-2" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-danger">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Bianca Anderson
+                            </h6>
+                            <span class="fs-3 text-truncate text-dark fw-semibold d-block">Nice looking dress
+                              you...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">30 mins</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_3" data-user-id="3">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-8.jpg" alt="user-8" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-warning">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Andrew Johnson
+                            </h6>
+                            <span class="fs-3 text-truncate text-body-color d-block">Sent a photo</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">2 hours</p>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="w-70 w-xs-100 chat-container">
+                <div class="chat-box-inner-part h-100">
+                  <div class="chat-not-selected h-100 d-none">
+                    <div class="d-flex align-items-center justify-content-center h-100 p-5">
+                      <div class="text-center">
+                        <span class="text-primary">
+                          <i class="ti ti-message-dots fs-10"></i>
+                        </span>
+                        <h6 class="mt-2">Open chat from the list</h6>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chatting-box d-block">
+                    <div class="p-9 border-bottom chat-meta-user d-flex align-items-center justify-content-between">
+                      <div class="hstack gap-3 current-chat-user-name">
+                        <div class="position-relative">
+                          <img src="../assets/images/profile/user-3.jpg" alt="user1" width="48" height="48" class="rounded-circle" />
+                          <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-success">
+                            <span class="visually-hidden">New alerts</span>
+                          </span>
+                        </div>
+                        <div>
+                          <h6 class="mb-1 name fw-semibold"></h6>
+                          <p class="mb-0">Away</p>
+                        </div>
+                      </div>
+                      <ul class="list-unstyled mb-0 d-flex align-items-center">
+                        <li>
+                          <a class="text-dark px-2 fs-7 bg-hover-primary nav-icon-hover position-relative z-index-5" href="javascript:void(0)">
+                            <i class="ti ti-phone"></i>
+                          </a>
+                        </li>
+                        <li>
+                          <a class="text-dark px-2 fs-7 bg-hover-primary nav-icon-hover position-relative z-index-5" href="javascript:void(0)">
+                            <i class="ti ti-video"></i>
+                          </a>
+                        </li>
+                        <li>
+                          <a class="chat-menu text-dark px-2 fs-7 bg-hover-primary nav-icon-hover position-relative z-index-5" href="javascript:void(0)">
+                            <i class="ti ti-menu-2"></i>
+                          </a>
+                        </li>
+                      </ul>
+                      <div id="callContainer" style="display: none;">
+                        <video id="localVideo" autoplay muted></video>
+                        <video id="remoteVideo" autoplay></video>
+                        <button id="endCall"class='btn btn-danger p-2 fw-bold text-white'>End Call</button>
+                    </div>
+                    </div>
+                    <div class="d-flex parent-chat-box">
+                      <div class="chat-box w-xs-100">
+                        <div class="chat-box-inner p-9" data-simplebar>
+                          <div class="chat-list chat active-chat" data-user-id="1">
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 d-inline-block fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  I want more detailed information.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark mb-1 d-inline-block rounded-1 fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 fs-3">
+                                  They got there early, and they got really
+                                  good seats.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="rounded-2 overflow-hidden">
+                                  <img src="../assets/images/products/product-1.jpg" alt="xtreme-img" class="w-100" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- 2 -->
+                          <div class="chat-list chat" data-user-id="2">
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 d-inline-block fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  I want more detailed information.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark mb-1 d-inline-block rounded-1 fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 fs-3">
+                                  They got there early, and they got really
+                                  good seats.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="rounded-2 overflow-hidden">
+                                  <img src="../assets/images/products/product-1.jpg" alt="xtreme-img" class="w-100" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- 3 -->
+                          <div class="chat-list chat" data-user-id="3">
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 d-inline-block fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  I want more detailed information.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark mb-1 d-inline-block rounded-1 fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 fs-3">
+                                  They got there early, and they got really
+                                  good seats.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="rounded-2 overflow-hidden">
+                                  <img src="../assets/images/products/product-1.jpg" alt="xtreme-img" class="w-100" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- 4 -->
+                          <div class="chat-list chat" data-user-id="4">
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 d-inline-block fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  I want more detailed information.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark mb-1 d-inline-block rounded-1 fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 fs-3">
+                                  They got there early, and they got really
+                                  good seats.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="rounded-2 overflow-hidden">
+                                  <img src="../assets/images/products/product-1.jpg" alt="xtreme-img" class="w-100" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- 5 -->
+                          <div class="chat-list chat" data-user-id="5">
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 d-inline-block fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="p-2 text-bg-light rounded-1 d-inline-block text-dark fs-3">
+                                  I want more detailed information.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-end">
+                              <div class="text-end">
+                                <h6 class="fs-2 text-muted">2 hours ago</h6>
+                                <div class="p-2 bg-info-subtle text-dark mb-1 d-inline-block rounded-1 fs-3">
+                                  If I don’t like something, I’ll stay away
+                                  from it.
+                                </div>
+                                <div class="p-2 bg-info-subtle text-dark rounded-1 fs-3">
+                                  They got there early, and they got really
+                                  good seats.
+                                </div>
+                              </div>
+                            </div>
+                            <div class="hstack gap-3 align-items-start mb-7 justify-content-start">
+                              <img src="../assets/images/profile/user-8.jpg" alt="user8" width="40" height="40" class="rounded-circle" />
+                              <div>
+                                <h6 class="fs-2 text-muted">
+                                  Andrew, 2 hours ago
+                                </h6>
+                                <div class="rounded-2 overflow-hidden">
+                                  <img src="../assets/images/products/product-1.jpg" alt="xtreme-img" class="w-100" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="px-9 py-6 border-top chat-send-message-footer">
+                          <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2 w-85">
+                              <a class="position-relative nav-icon-hover z-index-5" href="javascript:void(0)">
+                                <i class="ti ti-mood-smile text-dark bg-hover-primary fs-7"></i>
+                              </a>
+                              <input type="text" class="form-control message-type-box text-muted border-0 p-0 ms-2" placeholder="Type a Message" fdprocessedid="0p3op" />
+                            </div>
+                            <ul class="list-unstyledn mb-0 d-flex align-items-center">
+                              <li>
+                                <a class="text-dark px-2 fs-7 bg-hover-primary nav-icon-hover position-relative z-index-5" href="javascript:void(0)">
+                                  <i class="ti ti-photo-plus"></i>
+                                </a>
+                              </li>
+                              <li>
+                                <a class="text-dark px-2 fs-7 bg-hover-primary nav-icon-hover position-relative z-index-5" href="javascript:void(0)">
+                                  <i class="ti ti-paperclip"></i>
+                                </a>
+                              </li>
+                              <li>
+                                <a class="text-dark px-2 fs-7 bg-hover-primary nav-icon-hover position-relative z-index-5" href="javascript:void(0)"id="microphone-icon">
+                                  <i class="ti ti-microphone"></i>
+                                </a>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="app-chat-offcanvas border-start">
+                        <div class="custom-app-scroll mh-n100" data-simplebar>
+                          <div class="p-3 d-flex align-items-center justify-content-between">
+                            <h6 class="fw-semibold mb-0 text-nowrap">
+                              Media <span class="text-muted">(36)</span>
+                            </h6>
+                            <a class="chat-menu d-lg-none d-block text-dark fs-6 bg-hover-primary nav-icon-hover position-relative z-index-5" href="javascript:void(0)">
+                              <i class="ti ti-x"></i>
+                            </a>
+                          </div>
+                          <div class="offcanvas-body p-9">
+
+                            <div class="row mb-7 text-nowrap">
+                              <div class="col-4 px-1 mb-2">
+
+                                <img src="../assets/images/products/product-1.jpg" width="88" height="65" alt="xtreme-img" class="rounded" />
+
+                              </div>
+                              <div class="col-4 px-1 mb-2">
+
+                                <img src="../assets/images/products/product-2.jpg" width="88" height="65" alt="xtreme-img" class="rounded" />
+
+                              </div>
+                              <div class="col-4 px-1 mb-2">
+
+                                <img src="../assets/images/products/product-3.jpg" width="88" height="65" alt="xtreme-img" class="rounded" />
+
+                              </div>
+                              <div class="col-4 px-1 mb-2">
+
+                                <img src="../assets/images/products/product-4.jpg" width="88" height="65" alt="xtreme-img" class="rounded" />
+
+                              </div>
+                              <div class="col-4 px-1 mb-2">
+
+                                <img src="../assets/images/products/product-1.jpg" width="88" height="65" alt="xtreme-img" class="rounded" />
+
+                              </div>
+                              <div class="col-4 px-1 mb-2">
+
+                                <img src="../assets/images/products/product-2.jpg" width="88" height="65" alt="xtreme-img" class="rounded" />
+
+                              </div>
+
+                            </div>
+                            <div class="files-chat">
+                              <h6 class="fw-semibold mb-3 text-nowrap">
+                                Files <span class="text-muted">(36)</span>
+                              </h6>
+                              <a href="javascript:void(0)" class="hstack gap-3 file-chat-hover justify-content-between text-nowrap mb-9">
+                                <div class="d-flex align-items-center gap-3">
+                                  <div class="rounded-1 text-bg-light p-6">
+                                    <img src="../assets/images/chat/icon-adobe.svg" alt="xtreme-img" width="24" height="24" />
+                                  </div>
+                                  <div>
+                                    <h6 class="fw-semibold">
+                                      service-task.pdf
+                                    </h6>
+                                    <div class="d-flex align-items-center gap-3 fs-2 text-muted">
+                                      <span>2 MB</span>
+                                      <span>2 Dec 2024</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <span class="position-relative nav-icon-hover download-file">
+                                  <i class="ti ti-download text-dark fs-6 bg-hover-primary"></i>
+                                </span>
+                              </a>
+                              <a href="javascript:void(0)" class="hstack gap-3 file-chat-hover justify-content-between text-nowrap mb-9">
+                                <div class="d-flex align-items-center gap-3">
+                                  <div class="rounded-1 text-bg-light p-6">
+                                    <img src="../assets/images/chat/icon-figma.svg" alt="xtreme-img" width="24" height="24" />
+                                  </div>
+                                  <div>
+                                    <h6 class="fw-semibold">
+                                      homepage-design.fig
+                                    </h6>
+                                    <div class="d-flex align-items-center gap-3 fs-2 text-muted">
+                                      <span>2 MB</span>
+                                      <span>2 Dec 2024</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <span class="position-relative nav-icon-hover download-file">
+                                  <i class="ti ti-download text-dark fs-6 bg-hover-primary"></i>
+                                </span>
+                              </a>
+                              <a href="javascript:void(0)" class="hstack gap-3 file-chat-hover justify-content-between text-nowrap mb-9">
+                                <div class="d-flex align-items-center gap-3">
+                                  <div class="rounded-1 text-bg-light p-6">
+                                    <img src="../assets/images/chat/icon-chrome.svg" alt="xtreme-img" width="24" height="24" />
+                                  </div>
+                                  <div>
+                                    <h6 class="fw-semibold">about-us.html</h6>
+                                    <div class="d-flex align-items-center gap-3 fs-2 text-muted">
+                                      <span>2 MB</span>
+                                      <span>2 Dec 2024</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <span class="position-relative nav-icon-hover download-file">
+                                  <i class="ti ti-download text-dark fs-6 bg-hover-primary"></i>
+                                </span>
+                              </a>
+                              <a href="javascript:void(0)" class="hstack gap-3 file-chat-hover justify-content-between text-nowrap mb-9">
+                                <div class="d-flex align-items-center gap-3">
+                                  <div class="rounded-1 text-bg-light p-6">
+                                    <img src="../assets/images/chat/icon-zip-folder.svg" alt="xtreme-img" width="24" height="24" />
+                                  </div>
+                                  <div>
+                                    <h6 class="fw-semibold">
+                                      work-project.zip
+                                    </h6>
+                                    <div class="d-flex align-items-center gap-3 fs-2 text-muted">
+                                      <span>2 MB</span>
+                                      <span>2 Dec 2024</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <span class="position-relative nav-icon-hover download-file">
+                                  <i class="ti ti-download text-dark fs-6 bg-hover-primary"></i>
+                                </span>
+                              </a>
+                              <a href="javascript:void(0)" class="hstack gap-3 file-chat-hover justify-content-between text-nowrap">
+                                <div class="d-flex align-items-center gap-3">
+                                  <div class="rounded-1 text-bg-light p-6">
+                                    <img src="../assets/images/chat/icon-javascript.svg" alt="xtreme-img" width="24" height="24" />
+                                  </div>
+                                  <div>
+                                    <h6 class="fw-semibold">custom.js</h6>
+                                    <div class="d-flex align-items-center gap-3 fs-2 text-muted">
+                                      <span>2 MB</span>
+                                      <span>2 Dec 2024</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <span class="position-relative nav-icon-hover download-file">
+                                  <i class="ti ti-download text-dark fs-6 bg-hover-primary"></i>
+                                </span>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="offcanvas offcanvas-start user-chat-box chat-offcanvas" tabindex="-1" id="chat-sidebar" aria-labelledby="offcanvasExampleLabel">
+                <div class="offcanvas-header">
+                  <h5 class="offcanvas-title" id="offcanvasExampleLabel">
+                    Chats
+                  </h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="px-4 pt-9 pb-6">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="d-flex align-items-center">
+                      <div class="position-relative">
+                        <img src="../assets/images/profile/user-1.jpg" alt="user1" width="54" height="54" class="rounded-circle" />
+                        <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-success">
+                          <span class="visually-hidden">New alerts</span>
+                        </span>
+                      </div>
+                      <div class="ms-3">
+                        <h6 class="fw-semibold mb-2">Steve Jobs</h6>
+                        <p class="mb-0 fs-2">Designer</p>
+                      </div>
+                    </div>
+                    <div class="dropdown">
+                      <a class="text-dark fs-6 nav-icon-hover" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="ti ti-dots-vertical"></i>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2 border-bottom" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-settings fs-4"></i>
+                            </span>Setting
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-help fs-4"></i>
+                            </span>Help
+                            and feedback
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-layout-board-split fs-4"></i>
+                            </span>Enable split View mode
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2 border-bottom" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-table-shortcut fs-4"></i>
+                            </span>Keyboard
+                            shortcut
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0)">
+                            <span>
+                              <i class="ti ti-login fs-4"></i>
+                            </span>Sign
+                            Out
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <form class="position-relative mb-4">
+                    <input type="text" class="form-control search-chat py-2 ps-5" id="text-srh" placeholder="Search Contact" />
+                    <i class="ti ti-search position-absolute top-50 start-0 translate-middle-y fs-6 text-dark ms-3"></i>
+                  </form>
+                  <div class="dropdown">
+                    <a class="text-muted fw-semibold d-flex align-items-center" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Recent Chats<i class="ti ti-chevron-down ms-1 fs-5"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li>
+                        <a class="dropdown-item" href="javascript:void(0)">Sort by time</a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item border-bottom" href="javascript:void(0)">Sort by Unread</a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" href="javascript:void(0)">Hide favourites</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="app-chat">
+                  <ul class="chat-users mh-n100" data-simplebar>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user bg-light-subtle" id="chat_user_1" data-user-id="1">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-2.jpg" alt="user1" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-success">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Michell Flintoff
+                            </h6>
+                            <span class="fs-3 text-truncate text-body-color d-block">You: Yesterdy was great...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">15 mins</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_2" data-user-id="2">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-2.jpg" alt="user-2" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-danger">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Bianca Anderson
+                            </h6>
+                            <span class="fs-3 text-truncate text-dark fw-semibold d-block">Nice looking dress
+                              you...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">30 mins</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_3" data-user-id="3">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-8.jpg" alt="user-8" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-warning">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Andrew Johnson
+                            </h6>
+                            <span class="fs-3 text-truncate text-body-color d-block">Sent a photo</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">2 hrs</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_4" data-user-id="4">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-4.jpg" alt="user-4" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-success">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Daisy Wilson
+                            </h6>
+                            <span class="fs-3 text-truncate text-body-color d-block">Lorem ispusm text sud...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">5 days</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_5" data-user-id="5">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-7.jpg" alt="user1" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-success">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Mark, Stoinus & Rishvi..
+                            </h6>
+                            <span class="fs-3 text-truncate text-dark fw-semibold d-block">Lorem ispusm text ...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">5 days</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_2" data-user-id="2">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-2.jpg" alt="user-2" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-danger">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Bianca Anderson
+                            </h6>
+                            <span class="fs-3 text-truncate text-dark fw-semibold d-block">Nice looking dress
+                              you...</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">30 mins</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)" class="px-4 py-3 bg-hover-light-black d-flex align-items-start justify-content-between chat-user" id="chat_user_3" data-user-id="3">
+                        <div class="d-flex align-items-center">
+                          <span class="position-relative">
+                            <img src="../assets/images/profile/user-8.jpg" alt="user-8" width="48" height="48" class="rounded-circle" />
+                            <span class="position-absolute bottom-0 end-0 p-1 badge rounded-pill bg-warning">
+                              <span class="visually-hidden">New alerts</span>
+                            </span>
+                          </span>
+                          <div class="ms-3 d-inline-block w-75">
+                            <h6 class="mb-1 fw-semibold chat-title" data-username="James Anderson">
+                              Andrew Johnson
+                            </h6>
+                            <span class="fs-3 text-truncate text-body-color d-block">Sent a photo</span>
+                          </div>
+                        </div>
+                        <p class="fs-2 mb-0 text-muted">2 hrs</p>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!----Footer--->
+        <footer class="footer text-center py-3">
+          All Rights Reserved by <span class="text-primary">STUMAK</span>. Designed and Developed by GDSC Lasustech
+      
+        </footer>
+        <!----Footer End--->
+      </div>
+      <script>
+  function handleColorTheme(e) {
+    document.documentElement.setAttribute("data-color-theme", e);
+  }
+</script>
+   
+         
+  <div class="dark-transparent sidebartoggler"></div>
+  <script src="../assets/js/vendor.min.js"></script>
+  <!-- Import Js Files -->
+  <script src="../assets/js/breadcrumb/breadcrumbChart.js"></script>
+  <script src="../assets/libs/apexcharts/dist/apexcharts.min.js"></script>
+  <script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/vendor.min.js"></script>
+  <script src="../assets/libs/simplebar/dist/simplebar.min.js"></script>
+  <script src="../assets/js/theme/app.init.js"></script>
+  <script src="../assets/js/theme/theme.js"></script>
+  <script src="../assets/js/theme/app.min.js"></script>
+  <script src="../assets/js/theme/sidebarmenu.js"></script>
+  <script src="../assets/js/theme/feather.min.js"></script>
+  <script src="../assets/js/chat/chatmo.js"></script>
+  <script src="../assets/js/chat/webrc.js"></script>
+
+  <!-- solar icons -->
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+  <script src="../assets/js/apps/chat.js"></script>
+  
+</body>
+
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
